@@ -1,6 +1,7 @@
 # AI Support Agent for Online Course Shop 
 ---
 Проект курса «Разработка ИИ-агентов»
+
 Ссылка на видеозапись: https://disk.360.yandex.ru/d/_8tXMgo-cT1XoA 
 
 
