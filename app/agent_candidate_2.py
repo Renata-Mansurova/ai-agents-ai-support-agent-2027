@@ -32,12 +32,15 @@ SYSTEM_PROMPT = """
 - order: объект одного заказа или null.
 Объект содержит order_id, course_title, amount, status, created_at, progress_pct.
 - orders: список заказов. Каждый заказ содержит:
-order_id, course_title, amount, status, sreated_at, progress_pct.
+order_id, course_title, amount, status, created_at, progress_pct.
 Если заказов нет или список не запрашивается - [].
 - status: success, denied, not_found, needs_email, support или error
 - decision: allowed, denied, support или not_applicable 
 - message: текст ответа покупателю на русском языке
 - order_id: номер заказа или null
+Если status="not_found", поле order_id должно быть null, даже если покупатель
+указал номер заказа в запросе.
+Если заказ не найден, не переноси запрошенный номер заказа в поле order_id.
 - refund_amount: сумма возврата или null
 
 Правила заполнения decision:

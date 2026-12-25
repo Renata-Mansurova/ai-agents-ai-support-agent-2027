@@ -1,5 +1,5 @@
 from datetime import datetime
-
+from docker.types import Mount
 from airflow import DAG
 from airflow.providers.docker.operators.docker import DockerOperator
 import os 
@@ -24,6 +24,13 @@ with DAG(
         working_dir="/app",
         environment={
             "API_TOKEN": os.environ.get('API_TOKEN', ''),
-        }
+        },
+        mounts=[
+            Mount(
+                source=os.environ["PROJECT_HOST_PATH"],
+                target="/app",
+                type="bind"
+            )
+        ]
 
     )

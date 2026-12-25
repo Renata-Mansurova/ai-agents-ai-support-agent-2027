@@ -12,7 +12,7 @@ COPY app ./app
 COPY data ./data
 COPY pipeline ./pipeline
 COPY eval ./eval
-COPY register_candidate_2.py .
+COPY register_model.py .
 
 EXPOSE 8000
 

@@ -6,18 +6,31 @@ services:
     container_name: ai-support-airflow
     env_file:
       - .env
-    command: standalone
+    command: >
+      bash -c "
+      airflow db migrate &&
+      (airflow users create
+      --username \"$${_AIRFLOW_WWW_USER_USERNAME}\"
+      --password \"$${_AIRFLOW_WWW_USER_PASSWORD}\"
+      --firstname Admin
+      --lastname User
+      --role Admin
+      --email admin@example.com || true) &&
+      exec airflow standalone
+      "
     ports:
       - "8080:8080"
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
       AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
       AIRFLOW__WEBSERVER__SECRET_KEY: "ai-support-local-secret"
       AIRFLOW__CORE__FERNET_KEY: "MDAxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA="
-      _AIRFLOW_WWW_USER_USERNAME: airflow
-      _AIRFLOW_WWW_USER_PASSWORD: airflow
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USERNAME:-airflow}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?Set AIRFLOW_ADMIN_PASSWORD in .env}
+      PROJECT_HOST_PATH: ${PWD}
     volumes:
       - ./dags:/opt/airflow/dags
       - ./:/opt/airflow/project
